@@ -4,7 +4,7 @@
 
 // WhatsApp number that receives the messages, in international format
 // without "+", spaces or dashes (e.g. "6281234567890").
-const WHATSAPP_NUMBER = "";
+const WHATSAPP_NUMBER = "6282247238560";
 
 const contactDialog = $("#contact-dialog");
 const contactForm = $("#contact-form");
