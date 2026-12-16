@@ -120,10 +120,8 @@
       <section class="wrap contact" id="kontak">
         <div class="eyebrow"><span class="rule"></span> CONTACT</div>
         <h2>Have a project in mind<span>?</span></h2>
-        <p>Tell me what you need and leave your email so I can get back to you.</p>
-        <a class="solid" href="https://dkpr-andika-portfolio.viridmint32.chatgpt.site/en#kontak"
-          >Discuss your project</a
-        >
+        <p>Tell me what you need on WhatsApp so I can get back to you.</p>
+        <button type="button" class="solid" id="open-contact">Discuss your project</button>
       </section>
     </main>
     <footer class="wrap">
@@ -134,8 +132,28 @@
       <button class="close" aria-label="Close">×</button>
       <div id="bodydetail"></div>
     </dialog>
+    <dialog id="contact-dialog" aria-labelledby="contact-title">
+      <button class="close" aria-label="Close">×</button>
+      <h2 id="contact-title">Discuss your project<span>.</span></h2>
+      <p>Fill in the details and the message will open in WhatsApp.</p>
+      <form id="contact-form">
+        <label>Name
+          <input name="name" type="text" autocomplete="name" required />
+        </label>
+        <label>Phone number
+          <input name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+\-\s()]{8,}" placeholder="+62 8xx xxxx xxxx" required />
+        </label>
+        <label>Project you'd like to discuss
+          <select id="contact-project" name="project" required>
+            <option value="" disabled selected>Select a project</option>
+          </select>
+        </label>
+        <button type="submit" class="solid">Send via WhatsApp</button>
+      </form>
+    </dialog>
     <script src="../en.js"></script>
     <script src="../projects.js"></script>
+    <script src="../contact.js"></script>
     <script src="../app.js"></script>
   </body>
 </html>
