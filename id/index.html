@@ -122,10 +122,8 @@
       <section class="wrap contact" id="kontak">
         <div class="eyebrow"><span class="rule"></span> KONTAK</div>
         <h2>Punya ide proyek<span>?</span></h2>
-        <p>Ceritakan kebutuhan Anda dan tinggalkan email agar saya bisa menindaklanjutinya.</p>
-        <a class="solid" href="https://dkpr-andika-portfolio.viridmint32.chatgpt.site/id#kontak"
-          >Diskusikan proyek</a
-        >
+        <p>Ceritakan kebutuhan Anda lewat WhatsApp agar saya bisa menindaklanjutinya.</p>
+        <button type="button" class="solid" id="open-contact">Diskusikan proyek</button>
       </section>
     </main>
     <footer class="wrap">
@@ -136,8 +134,28 @@
       <button class="close" aria-label="Tutup">×</button>
       <div id="bodydetail"></div>
     </dialog>
+    <dialog id="contact-dialog" aria-labelledby="contact-title">
+      <button class="close" aria-label="Tutup">×</button>
+      <h2 id="contact-title">Diskusikan proyek<span>.</span></h2>
+      <p>Isi data berikut, lalu pesan akan terbuka di WhatsApp.</p>
+      <form id="contact-form">
+        <label>Nama
+          <input name="name" type="text" autocomplete="name" required />
+        </label>
+        <label>No. telepon
+          <input name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+\-\s()]{8,}" placeholder="08xxxxxxxxxx" required />
+        </label>
+        <label>Proyek yang ingin didiskusikan
+          <select id="contact-project" name="project" required>
+            <option value="" disabled selected>Pilih proyek</option>
+          </select>
+        </label>
+        <button type="submit" class="solid">Kirim via WhatsApp</button>
+      </form>
+    </dialog>
     <script src="../id.js"></script>
     <script src="../projects.js"></script>
+    <script src="../contact.js"></script>
     <script src="../app.js"></script>
   </body>
 </html>

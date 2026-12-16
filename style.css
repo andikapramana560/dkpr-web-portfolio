@@ -26,7 +26,8 @@ a {
 }
 button,
 input,
-textarea {
+textarea,
+select {
   font: inherit;
 }
 button,
@@ -540,7 +541,8 @@ label {
   margin-bottom: 14px;
 }
 input,
-textarea {
+textarea,
+select {
   display: block;
   width: 100%;
   margin-top: 5px;
@@ -809,7 +811,7 @@ html[data-theme="light"] {
   background: #fff;
   border-color: #c8d1c1;
 }
-[data-theme="light"] :is(input, textarea) {
+[data-theme="light"] :is(input, textarea, select) {
   color: #192119;
   background: #f7f9f4;
   border-color: #819076;
@@ -940,4 +942,16 @@ html[data-theme="light"] {
   margin: 0 20px 20px;
   color: inherit;
   font-size: 13px;
+}
+
+/* Contact popup */
+#contact-dialog form {
+  margin-top: 20px;
+}
+#contact-dialog .solid {
+  width: 100%;
+  margin-top: 6px;
+}
+[data-theme="light"] #contact-dialog .solid {
+  color: #17200e;
 }
