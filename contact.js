@@ -1,6 +1,6 @@
 // Contact form popup: collects name, phone and project, then opens a
-// pre-filled WhatsApp chat. Needs `$`, `isEnglish` and `projects` from projects.js
-// and the language file, so load it after them.
+// pre-filled WhatsApp chat. Needs `$` and `isEnglish` from projects.js,
+// so load it after that file.
 
 // WhatsApp number that receives the messages, in international format
 // without "+", spaces or dashes (e.g. "6281234567890").
@@ -8,16 +8,6 @@ const WHATSAPP_NUMBER = "6282247238560";
 
 const contactDialog = $("#contact-dialog");
 const contactForm = $("#contact-form");
-const projectSelect = $("#contact-project");
-
-// Project choices come from the same list shown in the cards, plus "other".
-function fillProjectOptions() {
-  const names = projects.map((project) => project.name);
-  names.push(isEnglish ? "Other / not sure yet" : "Lainnya / belum yakin");
-  for (const name of names) {
-    projectSelect.append(new Option(name, name));
-  }
-}
 
 function buildMessage({ name, phone, project }) {
   return isEnglish
@@ -36,7 +26,7 @@ function sendToWhatsApp(event) {
   const message = buildMessage({
     name: data.get("name").trim(),
     phone: data.get("phone").trim(),
-    project: data.get("project"),
+    project: data.get("project").trim(),
   });
 
   window.open(
@@ -48,6 +38,5 @@ function sendToWhatsApp(event) {
   contactDialog.close();
 }
 
-fillProjectOptions();
 $("#open-contact").addEventListener("click", () => contactDialog.showModal());
 contactForm.addEventListener("submit", sendToWhatsApp);
