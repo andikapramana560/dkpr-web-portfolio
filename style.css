@@ -264,30 +264,32 @@ canvas {
   background: #161714;
 }
 .techrow {
-  min-height: 72px;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: start;
+  gap: 20px;
+  padding-block: 30px;
 }
-.techrow b {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.techrow .techlabel {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.techgroup h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  color: var(--lime);
+}
+.techgroup ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
   color: #c5c7bf;
-  font-size: 17px;
-  letter-spacing: -0.4px;
-}
-.techrow em {
-  font: 24px/1 Arial;
-  color: #c7c9bf;
+  font-size: 14px;
+  line-height: 1.9;
 }
 .techlabel,
 .mono {
   color: #9a9f93;
-}
-.techlabel {
-  border-right: 1px solid var(--line);
-  padding-right: 4%;
 }
 /* ==========================================================================
    Project cards & previews
@@ -393,68 +395,20 @@ canvas {
   background: #9bb674;
   border-radius: 2px 2px 0 0;
 }
-.phones {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  transform: rotate(-8deg);
+.sheet table {
+  width: 100%;
+  margin: 4px 0 6px;
+  border-collapse: collapse;
+  font-size: 7px;
 }
-.phone {
-  width: 90px;
-  height: 165px;
-  border: 4px solid #2d2733;
-  border-radius: 14px;
-  background: #f9f7fa;
-  padding: 10px 5px;
-  color: #42364b;
-  font-size: 8px;
-  box-shadow: 5px 8px 12px #30243555;
+.sheet th,
+.sheet td {
+  border: 1px solid #ddd;
+  padding: 2px 4px;
+  text-align: left;
 }
-.phone:nth-child(2) {
-  transform: translateY(15px);
-}
-.phone b {
-  display: block;
-  margin: 7px 0;
-}
-.person {
-  padding: 5px 1px;
-  border-bottom: 1px solid #ddd;
-  font-size: 6px;
-}
-.person:before {
-  content: "";
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #c5b6d0;
-  vertical-align: middle;
-  margin-right: 5px;
-}
-.shop {
-  background: #eff3f4;
-}
-.shop strong {
-  display: block;
-  padding: 8px;
-  background: #243944;
-  color: #fff;
-  font: italic 15px Georgia;
-}
-.tiles {
-  display: flex;
-  gap: 4px;
-  margin-top: 6px;
-}
-.tiles i {
-  flex: 1;
-  height: 46px;
-  background: linear-gradient(135deg, #d8e4df, #7a8e87);
-  display: grid;
-  place-items: center;
-  font-size: 25px;
-  color: white;
+.sheet th {
+  background: #eaeee4;
 }
 .cardcopy {
   padding: 19px 20px 22px;
@@ -557,12 +511,7 @@ button:focus-visible {
 }
 @media (max-width: 850px) {
   .techrow {
-    padding: 15px 0;
-    justify-content: center;
-    gap: 13px 24px;
-  }
-  .techlabel {
-    display: none;
+    grid-template-columns: repeat(3, 1fr);
   }
   .thumb {
     height: 165px;
@@ -628,11 +577,9 @@ button:focus-visible {
   .desc {
     font-size: 15px;
   }
-  .techrow b {
-    font-size: 14px;
-  }
-  .techrow em {
-    font-size: 18px;
+  .techrow {
+    grid-template-columns: repeat(2, 1fr);
+    padding-block: 24px;
   }
   .projects {
     padding: 40px 0;
@@ -767,7 +714,7 @@ html[data-theme="light"] {
 [data-theme="light"] .tech {
   background: #edf2e7;
 }
-[data-theme="light"] :is(.techrow b, .techrow em, .role) {
+[data-theme="light"] :is(.techgroup ul, .role) {
   color: #374534;
 }
 [data-theme="light"]
@@ -910,7 +857,9 @@ html[data-theme="light"] {
   flex-direction: column;
 }
 .project-details {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
   width: 100%;
   flex: 1;
   background: transparent;

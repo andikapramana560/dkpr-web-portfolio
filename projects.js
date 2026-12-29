@@ -11,8 +11,8 @@ const THUMB_COLORS = ["olive", "violet", "blue"];
 // Both language versions use the same destinations.
 const projectUrls = {
   perdiknas: null,
-  "hr-mobile": null,
-  ecommerce: null,
+  "staff-data": null,
+  "finance-tracker": null,
 };
 
 // ---------------------------------------------------------------------------

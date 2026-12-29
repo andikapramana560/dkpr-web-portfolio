@@ -4,37 +4,35 @@ const projects = [
     id: "perdiknas",
     name: "Perdiknas Web App",
     type: "WEB APPLICATION",
-    summary: "A foundation portal for information and administration.",
-    status: "Design",
-    detail:
-      "I designed a portal introducing the history, mission, and departments of Perdiknas. An internal workspace is designed to help staff manage employee records, correspondence, and archives.",
-    tech: "Interface design · Administrative workflows",
-  },
-  {
-    id: "hr-mobile",
-    name: "HR Mobile App",
-    type: "MOBILE APPLICATION",
-    summary: "Employee records management on mobile.",
+    summary: "A landing page and admin dashboard for a foundation.",
     status: "Development",
     detail:
-      "This app lets staff add, find, edit, and delete employee records. I focused on validating email addresses, preventing duplicates, and keeping the employee list up to date after each change.",
-    tech: "Flutter · Provider · JSON Server",
+      "I designed and developed a landing page (home, about Perdiknas, work units, login) and an administrative dashboard for managing staff data, incoming and outgoing letters, and asset archives. Login is token-based, and the interface follows Perdiknas’s official visual identity.",
+    tech: "React · Vite · React Router · Node.js · Express.js · MySQL · Prisma ORM",
   },
   {
-    id: "ecommerce",
-    name: "E-commerce Web App",
-    type: "WEB DEVELOPMENT",
-    summary: "Designing an online store from catalog to checkout.",
-    status: "Technical design",
+    id: "staff-data",
+    name: "Staff Data Management App",
+    type: "GOOGLE APPS SCRIPT",
+    summary: "Lecturer, teacher, and staff records.",
+    status: "Deployed",
     detail:
-      "I planned the store’s application structure, database schema, and checkout flow. The challenge was keeping products, cart items, and orders linked throughout each transaction.",
-    tech: "Next.js · Prisma · Database design",
+      "An application for managing lecturer, teacher, and staff data, using Google Sheets as the database and Google account sign-in. Data is structured in one central global sheet and also split by work unit and staff category to simplify reporting.",
+    tech: "Google Apps Script · Google Sheets · Google account sign-in",
+  },
+  {
+    id: "finance-tracker",
+    name: "Personal Finance Tracker",
+    type: "PERSONAL PROJECT",
+    summary: "Track income, expenses, and transfers between accounts.",
+    status: "Personal project",
+    detail:
+      "A web-based application for recording income and expenses, transferring funds between accounts, and viewing a financial chart dashboard. It supports light and dark mode and was developed on Linux Ubuntu (WSL).",
+    tech:
+      "React · Vite · React Router · SweetAlert2 · Node.js · Express.js · MySQL · Prisma ORM",
   },
 ];
-const people = ["Employee records", "Employee directory", "Departments", "Contact details"]
-  .map((s) => '<div class="person">' + s + "</div>")
-  .join("");
-// Chart bar heights (%) for the Perdiknas dashboard preview.
+// Chart bar heights (%) for the dashboard previews.
 const barHeights = [22, 34, 29, 41, 36, 50, 56, 48, 62, 70, 66, 82];
 const bars = barHeights.map((h) => `<i style="height:${h}%"></i>`).join("");
 
@@ -52,17 +50,25 @@ const previews = [
       </div>
     </div>
   </div>`,
-  // HR mobile app
-  `<div class="phones">
-    <div class="phone"><small>09.41</small><b>HR workspace</b>${people}</div>
-    <div class="phone"><small>09.41</small><b>Staff records</b>${people}</div>
+  // Staff data spreadsheet
+  `<div class="mock sheet">
+    <header><b>Staff records</b></header>
+    <table>
+      <tr><th>Name</th><th>Work unit</th><th>Category</th></tr>
+      <tr><td>Record 01</td><td>Unit A</td><td>Lecturer</td></tr>
+      <tr><td>Record 02</td><td>Unit B</td><td>Teacher</td></tr>
+      <tr><td>Record 03</td><td>Unit A</td><td>Staff</td></tr>
+      <tr><td>Record 04</td><td>Unit C</td><td>Teacher</td></tr>
+    </table>
+    <small>Global · By unit · By category</small>
   </div>`,
-  // E-commerce store
-  `<div class="mock shop">
-    <header><b>STORE / CATALOG</b></header>
-    <strong>Latest collection.</strong>
-    <div class="tiles"><i>◒</i><i>◈</i><i>◓</i></div>
-    <p>Featured products</p>
+  // Finance tracker dashboard
+  `<div class="mock">
+    <header><b>Finance</b></header>
+    <b>Financial summary</b>
+    <div class="metrics"><i>Income</i><i>Expenses</i><i>Transfers</i></div>
+    <small>Monthly chart</small>
+    <div class="bars">${bars}</div>
   </div>`,
 ];
 const copy = {
