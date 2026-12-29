@@ -10,7 +10,7 @@ const THUMB_COLORS = ["olive", "violet", "blue"];
 // External link per project id; null means "not available yet".
 // Both language versions use the same destinations.
 const projectUrls = {
-  perdiknas: null,
+  perdiknas: "http://pwa.dkpr-dev.com/",
   "staff-data": null,
   "finance-tracker": null,
 };
